@@ -1,0 +1,17 @@
+name: repo-quality
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell scripts syntax check
+        run: |
+          for f in scripts/*.sh; do
+            bash -n "$f"
+          done
